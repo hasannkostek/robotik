@@ -1,0 +1,207 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023a/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023a/projects/robots/gctronic/e-puck/protos/E-puck.proto"
+
+WorldInfo {
+  info [
+    "Akilli Koridor Asistani Robotu v2"
+    "Zone 1: canli varlik algilanirsa isik acik kalir, sonraki zone gec."
+    "Zone 2: bos ise isigi sondur."
+  ]
+  title "Akilli Koridor Asistani v2"
+  basicTimeStep 16
+}
+Viewpoint {
+  orientation 0.14065194597119143 -0.15542911436177154 -0.9777826039070405 4.816370683091765
+  position 0.0915138622122525 -4.190366782138763 0.9301817647757158
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  floorSize 2 6
+  floorTileSize 1 1
+  floorAppearance PBRAppearance {
+    baseColor 0.15 0.15 0.18
+    roughness 0.9
+    metalness 0
+  }
+  wallThickness 0.02
+  wallHeight 0.15
+  wallAppearance PBRAppearance {
+    baseColor 0.4 0.4 0.45
+    roughness 0.7
+    metalness 0.1
+  }
+}
+Solid {
+  translation -0.65 0 0.125
+  children [
+    DEF LEFT_WALL Shape {
+      appearance PBRAppearance {
+        baseColor 0.35 0.45 0.6
+        roughness 0.5
+        metalness 0.1
+      }
+      geometry Box {
+        size 0.04 5.8 0.25
+      }
+    }
+  ]
+  name "left_wall"
+  boundingObject USE LEFT_WALL
+}
+Solid {
+  translation 0.65 0 0.125
+  children [
+    DEF RIGHT_WALL Shape {
+      appearance PBRAppearance {
+        baseColor 0.35 0.45 0.6
+        roughness 0.5
+        metalness 0.1
+      }
+      geometry Box {
+        size 0.04 5.8 0.25
+      }
+    }
+  ]
+  name "right_wall"
+  boundingObject USE RIGHT_WALL
+}
+Solid {
+  translation -0.25 -0.8 0.05
+  children [
+    DEF OBS1 Shape {
+      appearance PBRAppearance {
+        baseColor 0.85 0.25 0.2
+        roughness 0.4
+      }
+      geometry Box {
+        size 0.2 0.2 0.1
+      }
+    }
+  ]
+  name "obstacle_box_1"
+  boundingObject USE OBS1
+}
+Solid {
+  translation 0.3 0.5 0.05
+  children [
+    DEF OBS2 Shape {
+      appearance PBRAppearance {
+        baseColor 0.2 0.65 0.3
+        roughness 0.4
+      }
+      geometry Cylinder {
+        height 0.1
+        radius 0.1
+      }
+    }
+  ]
+  name "obstacle_cylinder_1"
+  boundingObject USE OBS2
+}
+Solid {
+  translation -0.15 1.5 0.05
+  children [
+    DEF OBS3 Shape {
+      appearance PBRAppearance {
+        baseColor 0.9 0.55 0.1
+        roughness 0.4
+      }
+      geometry Box {
+        size 0.25 0.15 0.1
+      }
+    }
+  ]
+  name "obstacle_box_2"
+  boundingObject USE OBS3
+}
+Solid {
+  translation 0.2 2.2 0.05
+  children [
+    DEF OBS4 Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.2 0.7
+        roughness 0.4
+      }
+      geometry Box {
+        size 0.15 0.2 0.1
+      }
+    }
+  ]
+  name "obstacle_box_3"
+  boundingObject USE OBS4
+}
+Solid {
+  translation 0 1 0.001
+  children [
+    Shape {
+      appearance DEF APP_ZONE_1 PBRAppearance {
+        baseColor 0.05 0.05 0.05
+        roughness 0.3
+        metalness 0
+      }
+      geometry Box {
+        size 1.2 0.5 0.002
+      }
+    }
+  ]
+  name "target_zone_1"
+}
+DEF ISIK_1 PointLight {
+  attenuation 0 0 1
+  color 1 0.95 0.5
+  intensity 5
+  location 0 1 0.5
+}
+Solid {
+  translation 0 2.7 0.001
+  children [
+    Shape {
+      appearance DEF APP_ZONE_2 PBRAppearance {
+        baseColor 0.05 0.05 0.05
+        roughness 0.3
+        metalness 0
+      }
+      geometry Box {
+        size 1.2 0.5 0.002
+      }
+    }
+  ]
+  name "target_zone_2"
+}
+DEF ISIK_2 PointLight {
+  attenuation 0 0 1
+  color 1 0.95 0.5
+  intensity 5
+  location 0 2.7 0.5
+}
+Robot {
+  children [
+    Receiver {
+      channel -1
+    }
+  ]
+  controller "isik_kontrolcusu"
+  supervisor TRUE
+}
+E-puck {
+  translation 0.0720763 -1.93215 -3.19264e-05
+  rotation -0.00117120378142943 0.0017318499034105128 0.9999978144864189 1.1892477902332979
+  controller "corridor_controller"
+  turretSlot [
+    GPS {
+    }
+  ]
+}
+E-puck {
+  translation 0.09830084923225398 1.1995729007835265 -3.361906677531307e-05
+  rotation -4.585822093958875e-05 -7.140630412089554e-05 -0.9999999963990817 1.1319209860553154
+  name "person"
+  controller "hareket_kontrolcusu"
+}
